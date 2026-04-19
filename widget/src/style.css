@@ -1,0 +1,78 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
+  color: #0f172a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+@keyframes chat-bubble-in-right {
+  from {
+    opacity: 0;
+    transform: translateY(8px) translateX(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes chat-bubble-in-left {
+  from {
+    opacity: 0;
+    transform: translateY(8px) translateX(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes chat-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating launcher: mascot is the whole control (no filled circle behind it) */
+.kaal-chat-launcher {
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.42));
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.kaal-chat-launcher:focus {
+  outline: none;
+}
+
+.kaal-chat-launcher:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.kaal-chat-launcher:hover {
+  filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.42)) brightness(1.06);
+}
+
+.kaal-chat-launcher:active {
+  transform: scale(0.97);
+}
+
